@@ -1,0 +1,30 @@
+- name: Criando diretorio de certificados na jumphost4
+  file:
+    path: /usr/shell/scripts/certificados
+    state: directory
+    mode: '0755'
+
+- name: Gerando o certificado Cer em PEM
+  command: openssl x509 -inform der -in "{{ cer }}" -out "{{ cert_name }}".pem
+  #regexp: /\w+.\w+.cer$/ - tudo que termina com.cer
+  chdir: /usr/shell/scripts/certificado
+  register: certificado
+
+    
+- name: Enviando o certificado gerado, por email
+  mail:
+    host: mailrelay-prd.example.local
+    port: 587
+    from: "{{tower_user_name}}@example.com"
+    to: "{{ email }}"
+    cc:
+      #- "ld-equipelinux@example.com"
+      #- "ld-equipewindows@example.com"
+    subject: Certificado gerado
+    body: |
+      'Ola, segue em anexo o certificado .pem gerado'
+    attach:
+      - "{{ certificado }}"
+
+        
+    

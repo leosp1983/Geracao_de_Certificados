@@ -1,0 +1,13 @@
+- name: Playbook de Geracao de Certificado
+  hosts: localhost
+  gather_facts: no
+
+  tasks:
+
+    - name: Gerando o certificado Cer em PEM
+    include_role:
+        name: pem
+      when:
+        - certificado == "pem"
+
+    
